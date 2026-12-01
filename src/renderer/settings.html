@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="settings.css">
+</head>
+<body>
+<div class="panel">
+  <div class="head">
+    <h2>设置</h2>
+    <button id="close" class="close" title="关闭">&#215;</button>
+  </div>
+
+  <section>
+    <h3>阅读样式</h3>
+    <label class="check"><input type="checkbox" id="style-enabled"> 启用样式改写</label>
+    <div class="row">
+      <label for="font-size">字号</label>
+      <input type="range" id="font-size" min="12" max="28" step="1">
+      <span id="font-size-val">16px</span>
+    </div>
+    <div class="row">
+      <label for="color">字体颜色</label>
+      <input type="color" id="color">
+    </div>
+    <div class="row">
+      <label for="background">背景颜色</label>
+      <input type="color" id="background">
+    </div>
+    <div class="presets">
+      <button data-preset="default">默认</button>
+      <button data-preset="eye">护眼</button>
+      <button data-preset="dark">夜间</button>
+    </div>
+  </section>
+
+  <section>
+    <h3>网址收藏</h3>
+    <div class="row bm-add">
+      <input id="bm-title" placeholder="名称" title="名称">
+      <input id="bm-url" placeholder="网址" title="网址">
+      <button id="bm-add">添加</button>
+    </div>
+    <div id="bookmarks"></div>
+  </section>
+
+  <section>
+    <h3>窗口</h3>
+    <label class="check"><input type="checkbox" id="always-on-top"> 窗口置顶</label>
+    <label class="check"><input type="checkbox" id="borderless"> 无边框模式</label>
+    <p class="hint">无边框仅本次有效，每次启动都恢复有边框窗口，避免找不到窗口。切换时会短暂重建窗口。</p>
+  </section>
+
+  <section>
+    <h3>快捷键</h3>
+    <p class="hint">隐藏 / 唤起：<b>Ctrl + Shift + Space</b></p>
+    <p class="hint">软件内全屏：<b>F11</b> 或 <b>Ctrl+Shift+F11</b>（仅隐藏工具栏，窗口大小不变）</p>
+  </section>
+
+  <div class="footer">
+    <button id="reset">恢复默认样式</button>
+  </div>
+</div>
+<script src="settings.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="toolbar.css">
+</head>
+<body>
+<div id="tabbar">
+  <div id="tabs"></div>
+  <button id="new-tab" class="icon-btn" title="新建标签">+</button>
+  <div class="spacer"></div>
+  <div class="win-controls">
+    <button id="btn-min" class="icon-btn" title="最小化">&#8722;</button>
+    <button id="btn-hide" class="icon-btn" title="隐藏 (Ctrl+Shift+Space)">&#9671;</button>
+    <button id="btn-close" class="icon-btn close" title="关闭">&#215;</button>
+  </div>
+</div>
+<div id="addressbar">
+  <button id="btn-back" class="icon-btn" title="后退">&#8592;</button>
+  <button id="btn-forward" class="icon-btn" title="前进">&#8594;</button>
+  <button id="btn-reload" class="icon-btn" title="刷新">&#8635;</button>
+  <button id="btn-sites" class="icon-btn" title="常用站点（知乎 / 微博 / Reddit）">站</button>
+  <input id="url" type="text" placeholder="输入网址，回车打开" spellcheck="false">
+  <button id="btn-bookmark" class="icon-btn" title="收藏当前网址">&#9734;</button>
+  <button id="btn-immersive" class="icon-btn" title="软件内全屏 (F11)">&#9974;</button>
+  <button id="btn-help" class="icon-btn" title="帮助与快捷键">?</button>
+  <button id="btn-settings" class="icon-btn" title="设置">&#9881;</button>
+</div>
+<script src="toolbar.js"></script>
+</body>
+</html>
