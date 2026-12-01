@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- 小差 / Detour —— 一个从原位上溜开的小窗口 -->
+  <rect width="512" height="512" rx="112" fill="#1F2E35"/>
+
+  <!-- 偏移的"影子"窗口：橙，位于主体右下方，只露出一条边 -->
+  <rect x="140" y="172" width="304" height="216" rx="52" fill="#E07A3F"/>
+
+  <!-- 主体窗口：暖米白 -->
+  <rect x="96" y="136" width="304" height="216" rx="52" fill="#F4EFE4"/>
+
+  <!-- 窗口里的文字行 -->
+  <g fill="#C5BDAE">
+    <rect x="136" y="200" width="224" height="20" rx="10"/>
+    <rect x="136" y="248" width="168" height="20" rx="10"/>
+    <rect x="136" y="296" width="200" height="20" rx="10"/>
+  </g>
+</svg>

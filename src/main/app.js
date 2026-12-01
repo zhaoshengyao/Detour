@@ -9,6 +9,9 @@ const styles = require('./styles');
 const TOOLBAR_H = 88;
 const SETTINGS_W = 340;
 const DEFAULT_HOME = 'https://www.zhihu.com';
+const APP_NAME = '小差';
+// 图标路径（打包后 resources 结构不同，这里按开发目录取）
+const APP_ICON = path.join(__dirname, '../../assets/icon.ico');
 
 // 知乎等站点会校验 User-Agent，带 Electron 标识会被判为非法客户端（10001 错误）。
 // 去掉 Electron 段，伪装成普通 Chrome。
@@ -41,6 +44,8 @@ class FishBrowser {
   }
 
   start() {
+    // Windows 任务栏按 AppUserModelID 归组并显示窗口图标
+    if (process.platform === 'win32') app.setAppUserModelId('com.xiaochai.detour');
     app.whenReady().then(() => {
       // 网页 session 统一设为普通 Chrome UA，登录接口才不会拦截
       const webSession = session.fromPartition('persist:fish-browser');
@@ -83,6 +88,8 @@ class FishBrowser {
       frame: !this.borderless,
       alwaysOnTop: cfg.alwaysOnTop,
       show: true,
+      title: APP_NAME,
+      icon: APP_ICON,
       backgroundColor: '#ffffff'
     });
     this.win.setMenu(null);
@@ -409,6 +416,8 @@ class FishBrowser {
       frame: !this.borderless,
       alwaysOnTop: store.load().alwaysOnTop,
       show: false,
+      title: APP_NAME,
+      icon: APP_ICON,
       backgroundColor: '#ffffff'
     });
     this.win.setMenu(null);
