@@ -10,8 +10,10 @@ const TOOLBAR_H = 88;
 const SETTINGS_W = 340;
 const DEFAULT_HOME = 'https://www.zhihu.com';
 const APP_NAME = '小差';
-// 图标路径（打包后 resources 结构不同，这里按开发目录取）
-const APP_ICON = path.join(__dirname, '../../assets/icon.ico');
+// 图标在打包后由 extraResources 放到 resources/assets 下（asar 内原生模块读不到）
+const APP_ICON = app.isPackaged
+  ? path.join(process.resourcesPath, 'assets', 'icon.ico')
+  : path.join(__dirname, '../../assets/icon.ico');
 
 // 知乎等站点会校验 User-Agent，带 Electron 标识会被判为非法客户端（10001 错误）。
 // 去掉 Electron 段，伪装成普通 Chrome。
@@ -372,6 +374,15 @@ class FishBrowser {
     reg(s.hide, () => this.toggleVisibility());
     reg(s.immersive, () => this.toggleImmersive());
     reg('Ctrl+Shift+F11', () => this.toggleImmersive());
+  }
+
+  // 第二个实例启动时把已有窗口拉到前台，避免用户误以为"没打开"而反复双击
+  showAndFocus() {
+    if (!this.win || this.win.isDestroyed()) return;
+    if (this.win.isMinimized()) this.win.restore();
+    this.win.show();
+    this.win.focus();
+    this.tabs.forEach(t => t.view.webContents.setAudioMuted(false));
   }
 
   toggleVisibility() {

@@ -2,7 +2,9 @@ const fs = require('fs');
 const path = require('path');
 const { app } = require('electron');
 
-const dataFile = path.join(app.getPath('userData'), 'settings.json');
+// 延迟计算：userData 目录可能在模块加载后被改写（打包场景），
+// 模块加载时就取常量会拿到旧路径，导致配置读写到错误位置。
+const dataFilePath = () => path.join(app.getPath('userData'), 'settings.json');
 
 const defaults = {
   bounds: null,
@@ -37,7 +39,7 @@ let cache = null;
 function load() {
   if (cache) return cache;
   try {
-    const raw = JSON.parse(fs.readFileSync(dataFile, 'utf-8'));
+    const raw = JSON.parse(fs.readFileSync(dataFilePath(), 'utf-8'));
     cache = {
       ...defaults,
       ...raw,
@@ -52,6 +54,7 @@ function load() {
 
 function save(patch) {
   cache = { ...load(), ...patch };
+  const dataFile = dataFilePath();
   fs.mkdirSync(path.dirname(dataFile), { recursive: true });
   fs.writeFileSync(dataFile, JSON.stringify(cache, null, 2), 'utf-8');
   return cache;

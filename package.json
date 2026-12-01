@@ -1,13 +1,50 @@
 {
   "name": "fish-browser",
   "version": "0.1.0",
-  "description": "Desktop floating web reader",
+  "description": "小差 —— 桌面悬浮网页阅读器（Detour）",
+  "author": "赵圣尧 <zhaoshengyao@growbt.com>",
   "main": "src/main/main.js",
   "scripts": {
     "start": "electron .",
-    "dev": "electron . --dev"
+    "dev": "electron . --dev",
+    "pack": "electron-builder --win portable",
+    "pack:dir": "electron-builder --win dir"
   },
   "devDependencies": {
-    "electron": "^45.5.0"
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.xiaochai.detour",
+    "productName": "小差",
+    "directories": {
+      "output": "release",
+      "buildResources": "assets"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "assets/icon.ico",
+        "to": "assets/icon.ico"
+      }
+    ],
+    "asar": true,
+    "win": {
+      "icon": "assets/icon.ico",
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "portable": {
+      "artifactName": "小差-${version}.exe"
+    }
   }
 }
